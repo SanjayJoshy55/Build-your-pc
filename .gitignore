@@ -1,0 +1,21 @@
+# Python / Django
+__pycache__/
+*.pyc
+*.log
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Database
+db.sqlite3
+*.sqlite3
+
+# Static and Media files (that are user-uploaded)
+/media/
+/static_root/
+
+# IDE files
+.idea/
+.vscode/

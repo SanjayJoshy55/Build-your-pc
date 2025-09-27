@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Build Your PC</title>
+    <style>
+        body { font-family: sans-serif; }
+        .category { margin-bottom: 2em; border: 1px solid #ccc; padding: 1em; }
+        .component { display: inline-block; text-align: center; margin: 1em; }
+        .component img { width: 150px; height: 150px; object-fit: cover; }
+        .component input { margin-top: 0.5em; }
+        #summary { position: fixed; top: 20px; right: 20px; border: 2px solid green; padding: 1em; background: #f0fff0; }
+    </style>
+</head>
+<body>
+
+    <h1>Build Your Custom PC</h1>
+
+    <div id="summary">
+        <h2>Total Price: $<span id="total-price">0.00</span></h2>
+        <button>Proceed to Checkout</button>
+    </div>
+
+    <form id="builder-form">
+        {% for category in categories %}
+            <div class="category">
+                <h2>{{ category.name }}</h2>
+                {% for component in category.components.all %}
+                    <div class="component">
+                        <img src="{{ component.image.url }}" alt="{{ component.name }}">
+                        <h4>{{ component.name }}</h4>
+                        <p>{{ component.description }}</p>
+                        <strong>${{ component.price }}</strong><br>
+                        <input type="radio" name="{{ category.id }}" value="{{ component.id }}" data-price="{{ component.price }}">
+                    </div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+    </form>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.getElementById('builder-form');
+            const totalPriceElement = document.getElementById('total-price');
+
+            form.addEventListener('change', function () {
+                let currentTotal = 0;
+                const selectedInputs = form.querySelectorAll('input[type="radio"]:checked');
+                
+                selectedInputs.forEach(function (input) {
+                    currentTotal += parseFloat(input.dataset.price);
+                });
+
+                totalPriceElement.textContent = currentTotal.toFixed(2);
+            });
+        });
+    </script>
+
+</body>
+</html>
